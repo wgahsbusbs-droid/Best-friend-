@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Ruhi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff1f5, #f3f7ff);
+      color: #333;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .box {
+      max-width: 440px;
+      padding: 28px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .soft {
+      color: #d6336c;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ffccd5;
+      color: #000;
+    }
+
+    .no {
+      background: transparent;
+      color: #666;
+      border: 1px solid #ccc;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #777;
+      text-align: center;
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Hey Ruhi 🌷</h1>
+
+    <p>
+      I don’t know when it happened,<br>
+      but talking to you slowly became<br>
+      one of my favourite parts of the day.
+    </p>
+
+    <p>
+      You make conversations feel easy,<br>
+      silences feel comfortable,<br>
+      and moments feel lighter.
+    </p>
+
+    <p class="soft">
+      This isn’t a love letter —<br>
+      but it is written with warmth.
+    </p>
+
+    <p>
+      I’m not asking for anything big.<br>
+      Just wondering if you’d like<br>
+      to be my best friend —
+      honestly, gently, at your pace.
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="burstLove()">Yes, I’d like that 💗</button>
+      <button class="no">Not right now</button>
+    </div>
+
+    <div class="note">
+      No pressure at all.  
+      Your comfort matters more than the answer 🤍
+    </div>
+  </div>
+
+  <script>
+    function burstLove() {
+      for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        heart.style.fontSize = (16 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
